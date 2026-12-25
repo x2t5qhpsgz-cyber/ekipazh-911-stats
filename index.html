@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Екіпаж 911: сколько людей зашло</title>
+<meta name="description" content="Счётчик посетителей игры «Екіпаж 911»: всего людей, сегодня и по дням.">
+<meta name="theme-color" content="#0b1f4d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Счётчик 911">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0b1f4d;--deep:#081739;--blue:#1f55e0;--yel:#ffc60b;--ink:#0b1f4d;--mute:#4a5a80;--line:#dbe3f1;--pale:#eef3fc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.45 Montserrat,"Avenir Next","Segoe UI",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,p,dl,dd{margin:0}button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:6px}
+.in{max-width:760px;margin:0 auto;padding:0 18px}
+
+header{background:linear-gradient(#12306f,var(--navy));color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 0 0}
+.top{display:flex;align-items:center;gap:11px}
+.top svg{width:34px;height:40px;flex:none}
+h1{font-size:16px;font-weight:800;line-height:1.2}
+h1 span{display:block;white-space:nowrap;font-size:13px;font-weight:500;color:#c4d2f5}
+.live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:13px;color:#c4d2f5;text-align:right;line-height:1.2;white-space:nowrap}
+.live i{width:9px;height:9px;border-radius:50%;background:#45d06a;flex:none}
+.live.off i{background:#ff6a5f}
+.odo{display:flex;justify-content:center;gap:clamp(4px,1.4vw,8px);margin:clamp(24px,6vh,46px) 0 0;font-weight:800;font-variant-numeric:tabular-nums;font-size:clamp(58px,17vw,112px);line-height:1}
+.odo b{display:block;width:.86em;height:1.28em;overflow:hidden;border-radius:.13em;background:linear-gradient(#050f29,#1a2f66 48%,#0a1a42 52%,#050f29);box-shadow:inset 0 0 0 1px #ffffff24}
+.odo u{display:block;text-decoration:none;text-align:center;transition:transform 1.1s cubic-bezier(.22,.8,.24,1)}
+.odo s{display:block;height:1.28em;line-height:1.28em;text-decoration:none}
+.odo .z{color:#ffffff4d}.odo b:last-child{color:var(--yel)}.odo b.z:last-child{color:var(--yel)}
+.cap{text-align:center;font-size:clamp(17px,4.6vw,21px);font-weight:700;margin-top:16px}
+.cap small{display:block;font-size:14px;font-weight:500;color:#c4d2f5;margin-top:2px;min-height:1.45em}
+.road{position:relative;height:54px;margin-top:clamp(20px,4vh,34px);background:#737b8f;overflow:hidden}
+.road:before{content:"";position:absolute;left:0;right:0;top:25px;height:4px;background:repeating-linear-gradient(90deg,#e9edf5 0 26px,transparent 26px 52px)}
+.road svg{position:absolute;top:6px;left:calc(50% - 40px);width:80px;height:42px}
+.road.go svg{animation:go 2.6s cubic-bezier(.5,0,.4,1)}
+@keyframes go{0%{transform:none}48%{transform:translateX(calc(50vw + 90px))}49%{transform:translateX(calc(-50vw - 90px))}100%{transform:none}}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0 0}
+.tiles div{padding:4px 16px;border-left:1px solid var(--line)}.tiles div:first-child{border:0;padding-left:0}
+.tiles dt{font-size:14px;color:var(--mute);line-height:1.25}
+.tiles dd{font-size:30px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 10px}
+h2{font-size:20px;font-weight:800;line-height:1.2}
+.seg{display:flex;background:var(--pale);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;border-radius:10px;min-height:38px;padding:0 13px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0b1f4d2e}
+#plot{position:relative;height:236px;touch-action:pan-y}
+#plot svg{display:block;width:100%;height:100%;overflow:visible}
+#plot text{font:500 12px Montserrat,Arial,sans-serif;fill:var(--mute)}#plot .v{font-weight:800;font-size:13px;fill:var(--ink)}
+.bar{fill:var(--blue)}.hit{fill:transparent;cursor:pointer}.hit:hover+.bar,.hit:focus+.bar,.hit.on+.bar{fill:#0f3bb0}.hit:focus{outline:none}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.35;white-space:nowrap;transform:translate(-50%,-100%)}
+#tip b{display:block;font-weight:800;font-size:16px}
+.empty{display:grid;place-items:center;height:100%;text-align:center;color:var(--mute);border:1px solid var(--line);border-radius:16px;padding:20px}
+details{margin-top:14px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;padding:13px 0;font-size:15px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 6px;border-top:1px solid var(--line)}th{font-weight:700;color:var(--mute);border:0;line-height:1.2;vertical-align:bottom}th:first-child,td:first-child{text-align:left;padding-left:0;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin-top:22px;border-top:1px solid var(--line);padding-top:16px;max-width:62ch}
+footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:20px auto calc(26px + env(safe-area-inset-bottom,0px))}
+footer svg{width:42px;height:24px;flex:none}
+.btn{background:var(--yel);border-radius:14px;min-height:48px;padding:0 20px;font-weight:800;display:inline-grid;place-items:center;text-decoration:none}
+[hidden]{display:none!important}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr;row-gap:18px}.tiles div:nth-child(odd){border:0;padding-left:0}.head{margin-top:28px}h2{font-size:18px;white-space:nowrap}table{font-size:13px}th,td{padding:8px 4px}.seg button{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){.odo u{transition:none}.road.go svg{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <div class="top">
+      <svg viewBox="-50 -58 100 118" aria-hidden="true"><path d="M0-55L47-28 43-15C42 17 28 41 0 57-28 41-42 17-43-15L-47-28z" fill="#0d3f7a"/><path d="M0-41L34-21 32-12C31 13 21 31 0 43-21 31-31 13-32-12L-34-21z" fill="#fff"/><path d="M-13-17h12v12h-12zM1-17h12v12H1zM-13-3h12V9h-12zM1-3h12V9H1z" fill="#1fa83c"/></svg>
+      <h1>Екіпаж 911<span>Счётчик посетителей</span></h1>
+      <div class="live" id="live" role="status"><i></i><span id="upd">Загружаю…</span></div>
+    </div>
+    <div class="odo" id="odo" role="img" aria-label="Загружаю"></div>
+    <p class="cap"><span id="cap">&nbsp;</span><small id="since"></small></p>
+  </div>
+  <div class="road" id="road" aria-hidden="true"><svg viewBox="-40 -21 80 42"><rect x="-36" y="-19" width="72" height="38" rx="9" fill="#1f55e0"/><rect x="-25" y="-15" width="34" height="30" rx="6" fill="#16203c"/><rect x="-22" y="-13" width="27" height="26" rx="5" fill="#f6f8ff"/><rect x="11" y="-14" width="22" height="28" rx="5" fill="#f6f8ff"/><path d="M-28-19h8l6 6h-8zM-28 19h8l6-6h-8zM14-19h5l-4 5h-4zM23-19h5l-4 5h-4zM14 19h5l-4-5h-4zM23 19h5l-4-5h-4z" fill="#ffc60b"/><rect x="0" y="-12" width="6" height="11" rx="2" fill="#ffb01f"/><rect x="0" y="1" width="6" height="11" rx="2" fill="#c96a05"/><path d="M-10-8l7 4c0 6-3 9-7 12-4-3-7-6-7-12z" fill="#0d3f7a"/><path d="M-10-5l4 2.500c0 4-1.500 6-4 8-2.500-2-4-4-4-8z" fill="#fff"/><rect x="32" y="-16" width="4" height="8" rx="2" fill="#fff6cf"/><rect x="32" y="8" width="4" height="8" rx="2" fill="#fff6cf"/></svg></div>
+</header>
+
+<main class="in">
+  <dl class="tiles">
+    <div><dt>Людей сегодня</dt><dd id="t1">–</dd></div>
+    <div><dt>Всего заходов</dt><dd id="t2">–</dd></div>
+    <div><dt>Начали смену</dt><dd id="t3">–</dd></div>
+    <div><dt>Доиграли</dt><dd id="t4">–</dd></div>
+  </dl>
+  <div class="head" id="ch" hidden><h2>Людей по дням</h2><div class="seg" role="group" aria-label="За сколько дней показать"><button data-n="7" aria-pressed="false">7 дней</button><button data-n="30" aria-pressed="false">30 дней</button></div></div>
+  <div id="plot" hidden></div>
+  <details id="dt" hidden><summary>Таблица по дням</summary><div class="tw"><table><thead><tr><th>День</th><th>Людей</th><th>Новых</th><th>Заходов</th><th>Смен</th><th>Финиш</th></tr></thead><tbody id="tb"></tbody></table></div></details>
+  <p class="note">Один человек считается по браузеру: если зайти с телефона и с компьютера, получится двое. Повторный заход засчитывается через полчаса. Имена, телефоны и адреса не собираются. День считается по киевскому времени.</p>
+</main>
+<footer class="in">
+  <svg viewBox="0 0 208 120" role="img" aria-label="UD"><path d="M0 0H31V60A29 29 0 0 0 89 60V0H120V60A60 60 0 0 1 0 60ZM129 0H148A60 60 0 0 1 148 120H94.073A69 69 0 0 0 122.61 89H148A29 29 0 0 0 148 31H129Z" fill="#111"/></svg>
+  <a class="btn" href="https://x2t5qhpsgz-cyber.github.io/ekipazh-911/">Открыть игру</a>
+</footer>
+
+<script>
+'use strict';
+(function(){
+const API='https://ekipazh-911.higgsfield.app/api/stats',EVERY=30000;
+const $=i=>document.getElementById(i),fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
+const pl=(n,a,b,c)=>{const d=n%10,h=n%100;return d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c};
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],WD=['вс','пн','вт','ср','чт','пт','сб'];
+const utc=s=>new Date(s+'T00:00:00Z'),iso=d=>d.toISOString().slice(0,10),shift=(s,n)=>{const d=utc(s);d.setUTCDate(d.getUTCDate()+n);return iso(d)},say=s=>{const d=utc(s);return d.getUTCDate()+' '+MON[d.getUTCMonth()]};
+let data=null,range=7,shown=null,last=0;try{range=+localStorage.getItem('st_range')||7}catch(e){}
+
+function odometer(n){const s=String(n).padStart(4,'0'),box=$('odo');while(box.children.length>s.length)box.firstChild.remove();while(box.children.length<s.length){const b=document.createElement('b'),u=document.createElement('u');u.setAttribute('aria-hidden','true');for(let i=0;i<10;i++){const q=document.createElement('s');q.textContent=i;u.append(q)}b.append(u);box.prepend(b)}
+  const lead=s.length-String(n).length;requestAnimationFrame(()=>[...box.children].forEach((b,i)=>{b.className=i<lead?'z':'';b.firstChild.style.transform='translateY('+(-10*s[i])+'%)'}));box.setAttribute('aria-label',fmt(n)+' '+pl(n,'человек','человека','человек'))}
+function days(n){const by={};for(const d of data.days)by[d.day]=d;const r=[];for(let i=n-1;i>=0;i--){const k=shift(data.today,-i);r.push(Object.assign({day:k,people:0,fresh:0,opens:0,plays:0,ends:0},by[k],{before:!data.total.since||k<data.total.since}))}return r}
+const nice=m=>{if(m<=4)return Math.max(1,m);const p=Math.pow(10,Math.floor(Math.log10(m)));for(const k of [1,2,2.5,5,10])if(k*p>=m&&(k*p)%1===0)return k*p;return 10*p};
+const el=(n,a,t)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+function chart(){const box=$('plot');box.textContent='';for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',+b.dataset.n===range);
+  const D=days(range),mx=Math.max(...D.map(d=>d.people));
+  if(!mx){const p=document.createElement('p');p.className='empty';p.textContent=data.total.people?'За эти дни никто не заходил.':'Пока никто не зашёл. Отправьте кому-нибудь ссылку на игру, и здесь появится первый столбик.';box.append(p);return}
+  const W=box.clientWidth,H=box.clientHeight,top=nice(mx),L=String(fmt(top)).length*8+10,T=24,B=H-30,w=(W-L)/D.length,bw=Math.min(24,w-2),y=v=>B-(B-T)*v/top,s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'group','aria-label':'Людей по дням'});
+  const tk=top<=4?[...Array(top+1).keys()]:[0,top/2,top].filter(v=>v%1===0);for(const v of tk){s.append(el('line',{x1:L,x2:W,y1:y(v),y2:y(v),stroke:v?'#e4eaf5':'#b9c5dc','stroke-width':1}));s.append(el('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},fmt(v)))}
+  const best=D.reduce((a,d,i)=>d.people>D[a].people?i:a,0),step=range===7?1:Math.ceil(D.length/(W<480?5:8));
+  D.forEach((d,i)=>{const cx=L+w*(i+.5),x=cx-bw/2,yy=y(d.people),h=B-yy,r=Math.min(4,h,bw/2),lab=say(d.day)+': '+d.people+' '+pl(d.people,'человек','человека','человек')+', '+d.opens+' '+pl(d.opens,'заход','захода','заходов');
+    const hit=el('rect',{x:L+w*i,y:T-14,width:w,height:B-T+14,class:'hit',tabindex:0,role:'img','aria-label':lab});s.append(hit);s.append(el('path',{class:'bar',d:h>0?`M${x} ${B}V${yy+r}Q${x} ${yy} ${x+r} ${yy}H${x+bw-r}Q${x+bw} ${yy} ${x+bw} ${yy+r}V${B}Z`:'M0 0','pointer-events':'none'}));
+    const on=()=>tip(d,cx,yy),off=()=>{$('tip')&&$('tip').remove()};hit.addEventListener('pointerenter',on);hit.addEventListener('pointerdown',on);hit.addEventListener('focus',on);hit.addEventListener('pointerleave',off);hit.addEventListener('blur',off);
+    if(i===best||range===7&&i===D.length-1&&d.people)s.append(el('text',{class:'v',x:cx,y:yy-7,'text-anchor':'middle','pointer-events':'none'},fmt(d.people)));
+    if((D.length-1-i)%step===0){const u=utc(d.day);s.append(el('text',{x:i===D.length-1&&w<60?W:cx,y:H-9,'text-anchor':i===D.length-1&&w<60?'end':'middle'},range===7?(i===D.length-1?'сегодня':WD[u.getUTCDay()]+' '+u.getUTCDate()):u.getUTCDate()+'.'+String(u.getUTCMonth()+1).padStart(2,'0')))}});
+  box.append(s)}
+function tip(d,cx,yy){let t=$('tip');if(!t){t=document.createElement('div');t.id='tip';$('plot').append(t)}t.textContent='';const b=document.createElement('b');b.textContent=fmt(d.people)+' '+pl(d.people,'человек','человека','человек');const q=document.createElement('span');q.textContent=say(d.day)+', '+fmt(d.opens)+' '+pl(d.opens,'заход','захода','заходов');t.append(b,q);const h=t.offsetWidth/2,W=$('plot').clientWidth;t.style.left=Math.min(W-h,Math.max(h,cx))+'px';t.style.top=Math.max(t.offsetHeight-8,yy-24)+'px'}
+function table(){const tb=$('tb');tb.textContent='';for(const d of days(range).reverse()){if(d.before&&d.day!==data.today)continue;const tr=document.createElement('tr');for(const v of [innerWidth<480?d.day.slice(8)+'.'+d.day.slice(5,7):say(d.day),d.people,d.fresh,d.opens,d.plays,d.ends]){const td=document.createElement('td');td.textContent=typeof v==='number'?fmt(v):v;tr.append(td)}tb.append(tr)}}
+function draw(){$('ch').hidden=$('plot').hidden=$('dt').hidden=false;const t=data.total,td=data.days.find(d=>d.day===data.today)||{people:0};if(shown!=null&&t.people>shown){const r=$('road');r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}shown=t.people;odometer(t.people);
+  $('cap').textContent=pl(t.people,'человек зашёл в игру','человека зашли в игру','человек зашло в игру');$('since').textContent=t.since?'с '+say(t.since)+' '+t.since.slice(0,4)+' года':'Счётчик включён и ждёт первого';
+  $('t1').textContent=fmt(td.people);$('t2').textContent=fmt(t.opens);$('t3').textContent=fmt(t.plays);$('t4').textContent=fmt(t.ends);chart();table()}
+const state=(ok,s)=>{$('live').className='live'+(ok?'':' off');$('upd').textContent=s};
+async function load(){last=Date.now();try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j||!j.total||!Array.isArray(j.days))throw 0;data=j;draw();state(true,'Обновлено '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))}catch(e){state(false,'Нет связи');if(!data){$('cap').textContent='Счётчик пока не отвечает';$('since').textContent='Проверю снова через 30 секунд'}}}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!data)return;range=+b.dataset.n;try{localStorage.setItem('st_range',range)}catch(x){}chart();table()});
+addEventListener('resize',()=>{if(data)chart()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>5000)load()});
+odometer(0);load();setInterval(()=>{if(!document.hidden)load()},EVERY);
+})();
+</script>
+</body>
+</html>
